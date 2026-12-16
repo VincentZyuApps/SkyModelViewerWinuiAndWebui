@@ -92,6 +92,9 @@ shared:
   modelIcon: 模型图标
   copyInfo: 复制模型信息
   copyInfoTip: 将完整模型信息复制为 JSON
+  copyDiagnostics: 复制诊断信息
+  diagnosticsCopied: 已复制诊断信息。
+  diagnosticsCopyFailed: 无法复制诊断信息，请重试。
   waitRender: 等待渲染
   selectedWaiting: 已选择，等待渲染
   detailsHint: 选择模型后显示详细信息
@@ -199,9 +202,6 @@ native:
   copyInfoFailed: '复制模型信息失败：{error}'
   rendererFailed: 'D3D11 渲染器初始化失败：{error}'
   pickerTitle: 寻找 Sky.exe
-  copyDisplay: 复制显示诊断
-  displayCopied: 已复制显示诊断。
-  displayCopyFailed: 无法复制显示诊断，请重试。
   resources: 资源与模型
   resourcesHint: 选择本机 Sky 资源并建立模型索引
   models: 模型

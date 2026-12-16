@@ -33,7 +33,7 @@ public sealed partial class MainWindow
                 ? "/blob/main/README.en-us.md#legal-notice"
                 : "/blob/main/README.md#legal-notice")));
         panel.Children.Add(links);
-        var copy = new Button { Content = $"📋 {T("native.copyDisplay")}" };
+        var copy = new Button { Content = $"📋 {T("shared.copyDiagnostics")}" };
         var feedback = AboutText("");
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetLiveSetting(feedback, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Polite);
         copy.Click += (_, _) =>
@@ -46,12 +46,12 @@ public sealed partial class MainWindow
                     (PreviewPanel.CompositionScaleX, PreviewPanel.CompositionScaleY), _renderer?.BackBufferSize));
                 Clipboard.SetContent(package);
                 Clipboard.Flush();
-                feedback.Text = T("native.displayCopied");
+                feedback.Text = T("shared.diagnosticsCopied");
             }
             catch (Exception ex)
             {
                 AppLog.Write($"Copy display diagnostics failed: {ex}");
-                feedback.Text = T("native.displayCopyFailed");
+                feedback.Text = T("shared.diagnosticsCopyFailed");
             }
         };
         panel.Children.Add(copy);

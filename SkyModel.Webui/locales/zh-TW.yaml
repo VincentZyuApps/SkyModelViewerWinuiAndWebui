@@ -92,6 +92,9 @@ shared:
   modelIcon: 模型圖示
   copyInfo: 複製模型資訊
   copyInfoTip: 將完整模型資訊複製為 JSON
+  copyDiagnostics: 複製診斷資訊
+  diagnosticsCopied: 已複製診斷資訊。
+  diagnosticsCopyFailed: 無法複製診斷資訊，請重試。
   waitRender: 等待算繪
   selectedWaiting: 已選擇，等待算繪
   detailsHint: 選擇模型後顯示詳細資訊
@@ -199,9 +202,6 @@ native:
   copyInfoFailed: '無法複製模型資訊：{error}'
   rendererFailed: '無法初始化 D3D11 算繪器：{error}'
   pickerTitle: 尋找 Sky.exe
-  copyDisplay: 複製顯示診斷
-  displayCopied: 已複製顯示診斷。
-  displayCopyFailed: 無法複製顯示診斷，請重試。
   resources: 資源與模型
   resourcesHint: 選擇本機 Sky 資源並建立模型索引
   models: 模型
