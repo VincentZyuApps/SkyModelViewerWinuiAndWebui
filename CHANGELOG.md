@@ -7,6 +7,7 @@ This log records user-facing changes. Changes not yet in a release are listed un
 ## [0.5.2-rc.1] - 2026-12-16
 
 - **本地图标卡片间距：** 双端收紧图标名称、数字 ID、类型/季节三行之间的视觉行距；WinUI 同时缩短卡片高度，消除 body 到操作按钮之间的过大空白，并将「关于」弹窗中的「项目主页」与「完整使用声明」调整为与 WebUI 一致的同排布局。 / Tightened the visual spacing between name, numeric ID, and type/season on icon cards in both viewers; WinUI also reduced card height to remove the large gap above the action buttons and placed the About links on one row to match the WebUI.
+- **双端诊断信息：** WinUI 与 WebUI 的「关于」弹窗均提供「复制诊断信息」按钮；WinUI 复制窗口 DPI 与交换链尺寸，WebUI 复制浏览器、屏幕、DPR 与 WebGL 信息。按钮及反馈文案已同步简体中文、繁体中文和 English。 / Both WinUI and WebUI About panels now include a Copy diagnostics button: WinUI reports window DPI and swap-chain size, while WebUI reports browser, screen, DPR and WebGL details. Button and feedback text are localized in Simplified Chinese, Traditional Chinese and English.
 - **本地路径与日志回退：** 在 `AGENTS.md` 中补充软件路径与缓存路径说明，WebUI 开发日志目录增加仓库内 `temp/logs` 回退（优先级：`--log-dir` → `SKYMODEL_LOG_DIR` → `AGENTS.LOCAL.md` 缓存路径 → `temp/logs` → `%TEMP%\SkyModelViewerWebui\logs`）。 / Documented the software and cache paths in `AGENTS.md` and added a repository-local `temp/logs` fallback for WebUI development logs.
 
 ## [0.5.2-beta.1] - 2026-12-16
