@@ -23,6 +23,8 @@ import { findMeshEntry, getMeshIconIndex, renderMeshIcon, resetMeshIconCache, ty
 import type { OutfitEntry } from './icons/atlas'
 import { applyLocale, initLocale, languages, saveLocale, t, msg, formatMessage, type Message } from './i18n'
 import { initAbout } from './about'
+import { formatWebDiagnostics } from './diagnostics'
+import { version } from '../package.json'
 import { bindRenderSettings } from './render-settings'
 import { createTexturePreview } from './render-preview'
 import { loadBacklightMask, type BacklightMask } from './cloth-regions'
@@ -63,7 +65,9 @@ app.innerHTML = `
       <a id="about-project"><img src="${import.meta.env.BASE_URL}about/github.svg" width="16" height="16" alt=""><span data-i18n="shared.project"></span></a>
       <a id="about-notice"><img src="${import.meta.env.BASE_URL}about/book.svg" width="16" height="16" alt=""><span data-i18n="shared.fullNotice"></span></a>
     </div>
-    <button type="button" data-i18n="shared.close"></button>
+    <button id="about-copy-diagnostics" class="about-copy" type="button">📋 <span data-i18n="shared.copyDiagnostics"></span></button>
+    <p id="about-diagnostics-feedback" class="about-feedback" aria-live="polite" hidden></p>
+    <button id="about-close" type="button" data-i18n="shared.close"></button>
   </div>
   <div id="notification-region" aria-live="polite" aria-atomic="true"><div id="notification" hidden></div></div>
   <main>
@@ -196,7 +200,6 @@ const texturePreview = createTexturePreview()
 const renderSettings = bindRenderSettings(texturePreview.apply)
 markLocale(initLocale())
 applyLocale()
-const refreshAbout = initAbout()
 
 const choose = document.querySelector<HTMLButtonElement>('#choose')!
 const restoreSteam = document.querySelector<HTMLButtonElement>('#restore-steam')!
@@ -579,6 +582,28 @@ async function writeClipboard(value: string) {
   const textarea = document.createElement('textarea'); textarea.value = value; textarea.style.position = 'fixed'; textarea.style.opacity = '0'; document.body.append(textarea); textarea.select()
   try { if (!document.execCommand('copy')) throw new Error(t('shared.clipboardDenied')) } finally { textarea.remove() }
 }
+
+function captureWebDiagnostics() {
+  return formatWebDiagnostics({
+    version,
+    userAgent: navigator.userAgent,
+    platform: navigator.platform,
+    uiLocale: document.documentElement.lang,
+    browserLanguage: navigator.language,
+    screen: {
+      width: screen.width,
+      height: screen.height,
+      availableWidth: screen.availWidth,
+      availableHeight: screen.availHeight,
+    },
+    viewport: { width: window.innerWidth, height: window.innerHeight, devicePixelRatio: window.devicePixelRatio },
+    panel: { width: stage.clientWidth, height: stage.clientHeight },
+    canvas: { width: renderer.domElement.width, height: renderer.domElement.height },
+    renderer: rendererInfo(),
+  })
+}
+
+const refreshAbout = initAbout({ captureDiagnostics: captureWebDiagnostics, writeClipboard })
 
 infoChevron.append(createIcon(ChevronRight, { width: 15, height: 15 }))
 copyInfoButton.addEventListener('click', async (event) => {

@@ -171,6 +171,7 @@ header p,
 
 .about-popover strong { word-break: normal; }
 .about-popover p { font-size: 13px; line-height: 1.55; }
+.about-popover .about-copy { margin-top: 8px; }
 .about-links { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .about-links a { display: inline-flex; align-items: center; gap: 6px; color: var(--text); }
 .about-links img { flex: 0 0 16px; }
