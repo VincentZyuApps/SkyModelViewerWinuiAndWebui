@@ -1,4 +1,5 @@
-import { readFile } from 'node:fs/promises'
+import { constants } from 'node:fs'
+import { access, readFile } from 'node:fs/promises'
 import http from 'node:http'
 import os from 'node:os'
 import path from 'node:path'
@@ -30,7 +31,11 @@ async function defaultLogDirectory() {
     const text = await readFile(path.join(repoRoot, 'AGENTS.LOCAL.md'), 'utf8')
     const match = /#\s*缓存路径[\s\S]*?```(?:text)?\s*([^\r\n`]+)[\s\S]*?```/i.exec(text)
     if (match?.[1]?.trim()) return path.join(match[1].trim(), 'SkyModelViewerWebui', 'logs')
-  } catch { /* Use the OS temporary directory on unconfigured machines. */ }
+  } catch { /* Fall back to repository-local logs below. */ }
+  try {
+    await access(repoRoot, constants.W_OK)
+    return path.join(repoRoot, 'temp', 'logs')
+  } catch { /* Use the OS temporary directory when the repository is not writable. */ }
   return path.join(os.tmpdir(), 'SkyModelViewerWebui', 'logs')
 }
 

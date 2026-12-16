@@ -126,7 +126,7 @@ Debug logging is disabled by default. Enable it through the same development com
 npm run dev -- --debug-console-log --debug-file-log --console-log-level=debug --file-log-level=trace
 ```
 
-File logs rotate at 10 MiB and retain only the newest five files. Configure their location with `--log-dir`, `SKYMODEL_LOG_DIR`, or the local `AGENTS.LOCAL.md` at the repository root.
+File logs rotate at 10 MiB and retain only the newest five files. Directory priority: `--log-dir` → `SKYMODEL_LOG_DIR` → the cache path in the local `AGENTS.LOCAL.md` at the repository root (using `SkyModelViewerWebui\logs`) → repository-local `temp/logs` → OS temporary directory `%TEMP%\SkyModelViewerWebui\logs`.
 
 ## 🪟 WinUI app: download from Releases
 

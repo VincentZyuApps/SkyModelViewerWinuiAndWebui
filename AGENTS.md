@@ -14,8 +14,17 @@
 - 提交前对照检查两端相关布局；涉及截图或发布说明时，确保两端描述与实际界面一致。
 
 ## 本地路径
-- 从可选的根目录 `AGENTS.LOCAL.md` 读取每台机器的路径；文件不存在时复制根目录 `AGENTS.LOCAL.example.md`。
-- SDK 与已安装工具优先使用软件路径；还原、下载、临时构建与验证输出优先使用缓存路径。
+- 从可选的根目录 `AGENTS.LOCAL.md` 读取每台机器的路径；文件不存在时复制根目录 `AGENTS.LOCAL.example.md`。`AGENTS.LOCAL.md` 已被 gitignore，只保存本机真实路径；`AGENTS.LOCAL.example.md` 是纳入版本管理的模板。
+- 示例文件中的 `> 改成你本机的真实路径` 与 `（这里只是示范路径）` 只是说明文字；复制到 `AGENTS.LOCAL.md` 后应替换为纯路径，不要把示例后缀写进路径。
+- **软件路径**（如 `D:\SSoftwareFiles`）：
+  - 含义：本机已安装软件、SDK、工具链所在的根目录，例如 .NET SDK、Node.js、Inno Setup 等。
+  - 用途：开发、构建和排查时优先从这里使用现成的 SDK 与已安装工具，避免重复下载或安装。
+  - 当前项目源码没有脚本直接解析该字段；它是给开发者和 Agent 的工具路径约定。
+- **缓存路径**（如 `D:\cache`）：
+  - 含义：本机用于依赖还原、下载、临时构建和验证输出的根目录，避免把缓存与临时产物写到 `C:` 盘。
+  - 源码读取：`SkyModel.Webui/scripts/dev.mjs` 的 `defaultLogDirectory()` 会读取根目录 `AGENTS.LOCAL.md` 中 `# 缓存路径` 下的代码块，并拼出 `<缓存路径>\SkyModelViewerWebui\logs` 作为 WebUI 开发日志目录。
+  - WebUI 日志目录优先级：`--log-dir` → `SKYMODEL_LOG_DIR` → `AGENTS.LOCAL.md` 的缓存路径 → 仓库内 `temp/logs`（`temp/` 已被 gitignore）→ 系统临时目录 `%TEMP%\SkyModelViewerWebui\logs`。
+  - 日志由 `SkyModel.Webui/scripts/writer.mjs` 写入，按 10 MiB 轮转并只保留最新 5 份；文件日志默认关闭，需通过 `--debug-file-log` 启用。
 - 常见默认值为软件路径 `D:\SSoftwareFiles`、缓存路径 `D:\cache`，但以本地配置为准。
 - 除非工具或任务要求，不要在 `C:` 创建缓存。
 

@@ -1142,12 +1142,13 @@ canvas {
 .icon-card span {
   color: var(--muted);
   font-size: 11px;
-  line-height: 16px;
+  line-height: 14px;
 }
 
 .icon-card .icon-id {
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   font-size: 10px;
+  line-height: 12px;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.01em;
 }

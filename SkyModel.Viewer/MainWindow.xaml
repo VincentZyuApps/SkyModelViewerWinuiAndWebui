@@ -965,7 +965,7 @@
                             <ItemsPanelTemplate>
                                 <ItemsWrapGrid Orientation="Horizontal"
                                                ItemWidth="116"
-                                               ItemHeight="234" />
+                                               ItemHeight="210" />
                             </ItemsPanelTemplate>
                         </GridView.ItemsPanel>
                         <GridView.ItemContainerStyle>
@@ -979,9 +979,9 @@
                         <GridView.ItemTemplate>
                             <DataTemplate>
                                 <Grid Width="108"
-                                      Height="226"
+                                      Height="202"
                                       Padding="6"
-                                      RowSpacing="2"
+                                      RowSpacing="0"
                                       Background="{ThemeResource ViewerPanelBackground}"
                                       BorderBrush="{ThemeResource ViewerBorderBrush}"
                                       BorderThickness="1"

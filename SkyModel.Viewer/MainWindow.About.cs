@@ -27,10 +27,12 @@ public sealed partial class MainWindow
         panel.Children.Add(title);
         panel.Children.Add(AboutText("WinUI · Direct3D 11"));
         panel.Children.Add(AboutText(T("shared.disclaimer")));
-        panel.Children.Add(AboutLink("github", T("shared.project"), ProjectUrl));
-        panel.Children.Add(AboutLink("book", T("shared.fullNotice"), ProjectUrl + (ViewerLocale.Current == "en-US"
+        var links = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12 };
+        links.Children.Add(AboutLink("github", T("shared.project"), ProjectUrl));
+        links.Children.Add(AboutLink("book", T("shared.fullNotice"), ProjectUrl + (ViewerLocale.Current == "en-US"
                 ? "/blob/main/README.en-us.md#legal-notice"
                 : "/blob/main/README.md#legal-notice")));
+        panel.Children.Add(links);
         var copy = new Button { Content = $"📋 {T("native.copyDisplay")}" };
         var feedback = AboutText("");
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetLiveSetting(feedback, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Polite);
