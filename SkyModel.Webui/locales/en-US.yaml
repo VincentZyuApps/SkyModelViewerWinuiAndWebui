@@ -92,6 +92,9 @@ shared:
   modelIcon: Model icon
   copyInfo: Copy model info
   copyInfoTip: Copy the complete model info as JSON
+  copyDiagnostics: Copy diagnostics
+  diagnosticsCopied: Diagnostics copied.
+  diagnosticsCopyFailed: Could not copy diagnostics. Try again.
   waitRender: Waiting to render
   selectedWaiting: Selected, waiting to render
   detailsHint: Select a model to see its details
@@ -199,9 +202,6 @@ native:
   copyInfoFailed: 'Could not copy model info: {error}'
   rendererFailed: 'Could not initialize the D3D11 renderer: {error}'
   pickerTitle: Find Sky.exe
-  copyDisplay: Copy display diagnostics
-  displayCopied: Display diagnostics copied.
-  displayCopyFailed: Could not copy display diagnostics. Try again.
   resources: Assets and models
   resourcesHint: Choose local Sky assets and index the models
   models: Models
