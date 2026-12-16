@@ -126,7 +126,7 @@ WebUI 提供白模、颜色、线框、三栏左右和三栏上下五种视图�
 npm run dev -- --debug-console-log --debug-file-log --console-log-level=debug --file-log-level=trace
 ```
 
-文件日志按 10 MiB 轮转并仅保留最新 5 份；目录可通过 `--log-dir`、`SKYMODEL_LOG_DIR` 或本机的 `temp/private/path.md` 配置。
+文件日志按 10 MiB 轮转并仅保留最新 5 份；目录可通过 `--log-dir`、`SKYMODEL_LOG_DIR` 或根目录本机的 `AGENTS.LOCAL.md` 配置。
 
 ## 🪟 WinUI 应用：从 Releases 下载
 

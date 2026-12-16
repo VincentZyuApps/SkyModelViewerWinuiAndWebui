@@ -126,7 +126,7 @@ Debug logging is disabled by default. Enable it through the same development com
 npm run dev -- --debug-console-log --debug-file-log --console-log-level=debug --file-log-level=trace
 ```
 
-File logs rotate at 10 MiB and retain only the newest five files. Configure their location with `--log-dir`, `SKYMODEL_LOG_DIR`, or the local `temp/private/path.md` file.
+File logs rotate at 10 MiB and retain only the newest five files. Configure their location with `--log-dir`, `SKYMODEL_LOG_DIR`, or the local `AGENTS.LOCAL.md` at the repository root.
 
 ## 🪟 WinUI app: download from Releases
 

@@ -27,7 +27,7 @@ async function defaultLogDirectory() {
   if (valueOf('log-dir')) return path.resolve(valueOf('log-dir'))
   if (process.env.SKYMODEL_LOG_DIR) return path.resolve(process.env.SKYMODEL_LOG_DIR)
   try {
-    const text = await readFile(path.join(repoRoot, 'temp', 'private', 'path.md'), 'utf8')
+    const text = await readFile(path.join(repoRoot, 'AGENTS.LOCAL.md'), 'utf8')
     const match = /#\s*缓存路径[\s\S]*?```(?:text)?\s*([^\r\n`]+)[\s\S]*?```/i.exec(text)
     if (match?.[1]?.trim()) return path.join(match[1].trim(), 'SkyModelViewerWebui', 'logs')
   } catch { /* Use the OS temporary directory on unconfigured machines. */ }
