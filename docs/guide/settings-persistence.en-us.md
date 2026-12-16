@@ -11,6 +11,7 @@ As of `0.5.1-rc.2`, **neither WebUI nor WinUI saves render settings between sess
 | Theme, font, and interface language | ✅ | ✅ |
 | Steam and NetEase installation folders, last used client, and auto-load toggle | ✅ | ✅ |
 | Auto-render, show only models with icons, and model list page size | ✅ | ✅ |
+| Browser compatibility notice "Don't show again" | ✅ | — |
 | Window size | Managed by your browser | ✅ |
 
 The WebUI keeps these preferences in your browser's site data. A local development page and GitHub Pages do not share that data. If your browser did not retain permission to access a saved folder, you may need to grant it again. WinUI stores preferences in `settings.yaml` beside the executable.

@@ -23,6 +23,7 @@ import { findMeshEntry, getMeshIconIndex, renderMeshIcon, resetMeshIconCache, ty
 import type { OutfitEntry } from './icons/atlas'
 import { applyLocale, initLocale, languages, saveLocale, t, msg, formatMessage, type Message } from './i18n'
 import { initAbout } from './about'
+import { initBrowserCompatNotice } from './browser-compat-notice'
 import { formatWebDiagnostics } from './diagnostics'
 import { version } from '../package.json'
 import { bindRenderSettings } from './render-settings'
@@ -65,9 +66,24 @@ app.innerHTML = `
       <a id="about-project"><img src="${import.meta.env.BASE_URL}about/github.svg" width="16" height="16" alt=""><span data-i18n="shared.project"></span></a>
       <a id="about-notice"><img src="${import.meta.env.BASE_URL}about/book.svg" width="16" height="16" alt=""><span data-i18n="shared.fullNotice"></span></a>
     </div>
-    <button id="about-copy-diagnostics" class="about-copy" type="button">📋 <span data-i18n="shared.copyDiagnostics"></span></button>
-    <p id="about-diagnostics-feedback" class="about-feedback" aria-live="polite" hidden></p>
-    <button id="about-close" type="button" data-i18n="shared.close"></button>
+    <div class="about-actions">
+      <button id="about-copy-diagnostics" class="about-copy" type="button">📋 <span data-i18n="shared.copyDiagnostics"></span></button>
+      <button id="about-close" type="button" data-i18n="shared.close"></button>
+    </div>
+    <div class="about-feedback-shell" data-open="false">
+      <div class="about-feedback-inner">
+        <p id="about-diagnostics-feedback" class="about-feedback" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div id="browser-compat-notice" class="browser-compat-panel" hidden>
+    <div class="browser-compat-backdrop" data-compat-close></div>
+    <div class="browser-compat-dialog" role="dialog" aria-modal="true" aria-labelledby="compat-title" aria-describedby="compat-body">
+      <strong id="compat-title" data-i18n="shared.browserCompatTitle"></strong>
+      <p id="compat-body" data-i18n="shared.browserCompatBody"></p>
+      <label class="browser-compat-dont-show"><input id="compat-dont-show" type="checkbox"> <span data-i18n="shared.browserCompatDontShow"></span></label>
+      <div class="browser-compat-actions"><button id="compat-confirm" class="primary" type="button" data-i18n="shared.browserCompatConfirm"></button></div>
+    </div>
   </div>
   <div id="notification-region" aria-live="polite" aria-atomic="true"><div id="notification" hidden></div></div>
   <main>
@@ -200,6 +216,7 @@ const texturePreview = createTexturePreview()
 const renderSettings = bindRenderSettings(texturePreview.apply)
 markLocale(initLocale())
 applyLocale()
+initBrowserCompatNotice()
 
 const choose = document.querySelector<HTMLButtonElement>('#choose')!
 const restoreSteam = document.querySelector<HTMLButtonElement>('#restore-steam')!

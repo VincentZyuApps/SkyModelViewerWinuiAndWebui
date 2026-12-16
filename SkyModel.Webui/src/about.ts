@@ -15,6 +15,7 @@ export function initAbout(options: AboutOptions) {
   const closeButton = popup.querySelector<HTMLButtonElement>('#about-close')!
   const diagnosticsButton = popup.querySelector<HTMLButtonElement>('#about-copy-diagnostics')!
   const diagnosticsFeedback = popup.querySelector<HTMLElement>('#about-diagnostics-feedback')!
+  const feedbackShell = popup.querySelector<HTMLElement>('.about-feedback-shell')!
   let feedbackKey: 'shared.diagnosticsCopied' | 'shared.diagnosticsCopyFailed' | undefined
   function position() {
     const anchor = button.getBoundingClientRect()
@@ -22,8 +23,9 @@ export function initAbout(options: AboutOptions) {
     popup.style.left = `${Math.max(8, Math.min(anchor.left, window.innerWidth - popup.offsetWidth - 8))}px`
   }
   function renderFeedback() {
-    diagnosticsFeedback.hidden = !feedbackKey
     diagnosticsFeedback.textContent = feedbackKey ? t(feedbackKey) : ''
+    diagnosticsFeedback.dataset.state = feedbackKey === 'shared.diagnosticsCopyFailed' ? 'error' : 'ok'
+    feedbackShell.dataset.open = String(Boolean(feedbackKey))
   }
   const notice = popup.querySelector<HTMLAnchorElement>('#about-notice')!
   function refresh() {

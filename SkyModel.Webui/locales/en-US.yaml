@@ -139,7 +139,11 @@ shared:
   textureFailed: 'Could not load texture: {error}'
   materialSearch: 'Searching object materials {current} / {total}…'
   clientMismatch: 'This folder was detected as {client}. Use the corresponding Restore button.'
-  invalidDirectory: Choose a folder containing Sky.exe and either data/assets (TGC global) or pak/initial.pak (NetEase China)
+  invalidDirectory: "Choose a folder containing Sky.exe and either data/assets (TGC global) or pak/initial.pak (NetEase China). If choosing a folder fails immediately, it may be a browser compatibility issue; Firefox users should switch to Chrome, Chromium, or Edge."
+  browserCompatTitle: Browser compatibility notice
+  browserCompatBody: "Folder access relies on the browser's File System Access API. In testing, selecting the game folder in Firefox failed immediately, while Chrome, Chromium, and Edge worked normally. If you encounter an error, switch to a Chromium-based browser or use the WinUI desktop app."
+  browserCompatDontShow: Don't show again
+  browserCompatConfirm: Got it
   jsonDone: JSON copied
   noIconMapping: The client has no usable local icon mapping.
 render:

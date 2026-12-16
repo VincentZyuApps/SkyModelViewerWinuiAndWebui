@@ -139,7 +139,11 @@ shared:
   textureFailed: '贴图加载失败：{error}'
   materialSearch: '正在搜索对象材质 {current} / {total}…'
   clientMismatch: '该目录检测为 {client}，请使用对应恢复按钮'
-  invalidDirectory: 请选择包含 Sky.exe 以及 data/assets（国际服）或 pak/initial.pak（网易国服）的目录
+  invalidDirectory: '请选择包含 Sky.exe 以及 data/assets（国际服）或 pak/initial.pak（网易国服）的目录。如果点击选择后直接报错，可能是浏览器兼容问题；Firefox 用户请改用 Chrome、Chromium 或 Edge。'
+  browserCompatTitle: 浏览器兼容性提示
+  browserCompatBody: 本工具的目录读取依赖浏览器的 File System Access API。经实测，Firefox 点击选择游戏目录时会直接报错，Chrome、Chromium 和 Edge 没有这种问题。遇到报错时请改用 Chromium 系浏览器，或使用 WinUI 桌面版。
+  browserCompatDontShow: 不再提示
+  browserCompatConfirm: 知道了
   jsonDone: 已复制 JSON
   noIconMapping: 客户端没有可用的本地图标映射。
 render:

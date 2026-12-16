@@ -1,6 +1,6 @@
 # SkyModelViewer 本地开发约定
 
-## 界面风格
+## 界面风格 设计语言
 - 桌面界面优先遵循 Windows 11 Fluent / WinUI 规范，再考虑自定义样式。
 - 优先使用 WinUI 控件、系统字体、间距、语义图标、命令栏与 `ThemeResource` 颜色。
 - 默认视觉应浅色、中性、低眩光，避免接近纯黑的页面背景与装饰性渐变。
@@ -32,3 +32,8 @@
 - WinUI 与 WebUI 的产品版本必须保持一致，以根目录 `Directory.Build.props` 为主版本源。
 - 修改版本时统一运行 `uv run python scripts/version/bump.py <SemVer>`，不要手工分别编辑版本字段。
 - 提交或发布前运行 `uv run python scripts/version/bump.py --check` 校验版本一致性。
+
+## 发布与 Gitee 同步
+- 开发者要求「更新 WinUI release」时，同时等价于要求本机完成 Gitee Release 同步：在仓库内临时目录 `temp/download` 下载最新的 GitHub Release 附件，再由本机上传到 Gitee Release。
+- 暂时不在 GitHub Actions 中直接同步 Gitee Release，因为 Actions runner 上传 Gitee Release 的带宽特别低，会长时间卡住 CI；Gitee Release 统一由作者本机下载 GitHub Release 附件后再上传。
+- `temp/download` 是仓库内临时目录，已被 `.gitignore` 的 `temp/` 忽略，不要提交其中的附件。

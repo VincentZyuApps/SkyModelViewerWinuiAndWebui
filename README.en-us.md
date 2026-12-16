@@ -80,8 +80,8 @@ Requirements:
 - A Chromium-based browser with the File System Access API, such as Microsoft Edge or Google Chrome.
 - Your own legally installed Steam or NetEase (China) copy of *Sky: Children of the Light*.
 
-> [!IMPORTANT]
-> Directory selection relies on the File System Access API, which is currently supported only by Chromium browsers such as Chrome and Edge; Firefox and Safari do not support `showDirectoryPicker` and will report a selection failure. The WebUI does not support Firefox for now; use a Chromium browser or the WinUI desktop app.
+> [!TIP]
+> In testing, Firefox failed when loading the game folder, while Chrome, Chromium, and Edge worked normally. We recommend a Chromium-based browser or the WinUI desktop app.
 
 ```powershell
 git clone https://github.com/VincentZyuApps/SkyModelViewerWinuiAndWebui.git

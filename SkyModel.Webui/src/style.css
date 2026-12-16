@@ -171,10 +171,95 @@ header p,
 
 .about-popover strong { word-break: normal; }
 .about-popover p { font-size: 13px; line-height: 1.55; }
-.about-popover .about-copy { margin-top: 8px; }
+.about-actions { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.about-popover .about-actions button { margin-top: 0; min-height: 26px; }
+.about-feedback-shell { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 190ms cubic-bezier(.33, 1, .68, 1), opacity 160ms ease; }
+.about-feedback-shell[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
+.about-feedback-inner { min-height: 0; overflow: hidden; }
+.about-popover .about-feedback { margin: 8px 0 0; font-size: 12px; line-height: 1.45; }
+.about-popover .about-feedback[data-state="error"] { color: #c42b1c; }
+:root[data-theme="dark"] .about-popover .about-feedback[data-state="error"] { color: #ff8a8a; }
 .about-links { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .about-links a { display: inline-flex; align-items: center; gap: 6px; color: var(--text); }
 .about-links img { flex: 0 0 16px; }
+
+/* ===== 浏览器兼容提示 ===== */
+.browser-compat-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+}
+
+.browser-compat-panel[hidden] {
+  display: none;
+}
+
+.browser-compat-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 12, 18, .48);
+}
+
+.browser-compat-dialog {
+  position: relative;
+  width: min(460px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 22px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .32);
+}
+
+.browser-compat-dialog strong {
+  font-size: 16px;
+}
+
+.browser-compat-dialog p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.browser-compat-dont-show {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.browser-compat-dont-show input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--blue);
+}
+
+.browser-compat-dont-show input:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.browser-compat-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2px;
+}
+
+.browser-compat-actions .primary {
+  padding: 7px 16px;
+  font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-feedback-shell { transition: none; }
+}
 
 .language-popover {
   inset: auto;

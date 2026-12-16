@@ -80,8 +80,8 @@ WebUI 支持通过本机 Vite 开发服务器运行，也可以构建为纯静�
 - 支持 File System Access API 的 Chromium 系浏览器，例如 Microsoft Edge 或 Google Chrome。
 - 用户本人合法安装的 Steam 版或网易国服《Sky: Children of the Light》。
 
-> [!IMPORTANT]
-> 目录选择依赖 File System Access API，目前仅 Chrome / Edge 等 Chromium 浏览器支持；Firefox 与 Safari 不支持 `showDirectoryPicker`，会直接提示目录选择失败。WebUI 暂不支持 Firefox，请改用 Chromium 浏览器或 WinUI 桌面版。
+> [!TIP]
+> 经实测，Firefox 尝试加载游戏目录时会直接报错；Chrome、Chromium 和 Edge 没有这种问题。推荐使用 Chromium 系浏览器，或改用 WinUI 桌面版。
 
 ```powershell
 git clone https://github.com/VincentZyuApps/SkyModelViewerWinuiAndWebui.git

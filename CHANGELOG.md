@@ -4,6 +4,12 @@
 
 This log records user-facing changes. Changes not yet in a release are listed under Unreleased. See GitHub Releases for downloads and full commit messages. Dates use UTC+08:00.
 
+## [0.5.2-rc.2] - 2026-12-16
+
+- **关于弹窗交互统一：** 双端「关于」弹窗均将「关闭」按钮放到「复制诊断信息」右侧；点击复制后反馈文案在操作行下方以高度渐变动画展开，不再挤动按钮或预留空白。 / Both About popovers now place Close to the right of Copy diagnostics, and the feedback line expands below the action row with a height animation instead of shifting the buttons or leaving empty space.
+- **浏览器兼容提示：** WebUI 启动时显示浏览器兼容性提示，可勾选「不再提示」并通过 localStorage 记住；目录选择错误文案补充了 Firefox 用户改用 Chrome、Chromium 或 Edge 的建议，README 同步加入 TIP 提示。文案已同步简体中文、繁体中文和 English。 / WebUI now shows a browser compatibility notice at startup with a Don't show again checkbox stored in localStorage. The invalid-folder message advises Firefox users to switch to Chrome, Chromium, or Edge, and the README includes a matching tip. Text is localized in Simplified Chinese, Traditional Chinese, and English.
+- **发布说明：** 在 Release 说明中补充 Gitee Release 由作者本机同步的说明，以及未发布 Release 时跳转 GitHub Releases 下载 CI 构建的入口。 / Added a release note explaining that Gitee releases are synchronized from the author's machine and linking to GitHub Releases when a release is missing.
+
 ## [0.5.2-rc.1] - 2026-12-16
 
 - **本地图标卡片间距：** 双端收紧图标名称、数字 ID、类型/季节三行之间的视觉行距；WinUI 同时缩短卡片高度，消除 body 到操作按钮之间的过大空白，并将「关于」弹窗中的「项目主页」与「完整使用声明」调整为与 WebUI 一致的同排布局。 / Tightened the visual spacing between name, numeric ID, and type/season on icon cards in both viewers; WinUI also reduced card height to remove the large gap above the action buttons and placed the About links on one row to match the WebUI.

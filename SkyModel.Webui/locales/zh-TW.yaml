@@ -139,7 +139,11 @@ shared:
   textureFailed: '貼圖載入失敗：{error}'
   materialSearch: '正在搜尋物件材質 {current} / {total}…'
   clientMismatch: '此目錄偵測為 {client}，請使用對應的還原按鈕'
-  invalidDirectory: 請選擇包含 Sky.exe 以及 data/assets（國際服）或 pak/initial.pak（網易國服）的目錄
+  invalidDirectory: '請選擇包含 Sky.exe 以及 data/assets（國際服）或 pak/initial.pak（網易國服）的目錄。如果點擊選擇後直接報錯，可能是瀏覽器相容性問題；Firefox 使用者請改用 Chrome、Chromium 或 Edge。'
+  browserCompatTitle: 瀏覽器相容性提示
+  browserCompatBody: 本工具的目錄讀取依賴瀏覽器的 File System Access API。經實測，Firefox 點擊選擇遊戲目錄時會直接報錯，Chrome、Chromium 和 Edge 沒有這種問題。遇到報錯時請改用 Chromium 系瀏覽器，或使用 WinUI 桌面版。
+  browserCompatDontShow: 不再提示
+  browserCompatConfirm: 知道了
   jsonDone: 已複製 JSON
   noIconMapping: 用戶端沒有可用的本機圖示對應表。
 render:

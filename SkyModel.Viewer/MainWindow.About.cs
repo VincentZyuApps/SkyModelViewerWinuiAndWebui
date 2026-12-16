@@ -5,6 +5,8 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Data;
+using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Graphics;
@@ -34,8 +36,72 @@ public sealed partial class MainWindow
                 : "/blob/main/README.md#legal-notice")));
         panel.Children.Add(links);
         var copy = new Button { Content = $"📋 {T("shared.copyDiagnostics")}" };
+        var close = new Button { Content = T("shared.close") };
+        var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+        actions.Children.Add(copy);
+        actions.Children.Add(close);
+
         var feedback = AboutText("");
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetLiveSetting(feedback, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Polite);
+        var feedbackClip = new RectangleGeometry();
+        var feedbackHost = new Grid
+        {
+            Height = 0,
+            Opacity = 0,
+            HorizontalAlignment = HorizontalAlignment.Stretch,
+            VerticalAlignment = VerticalAlignment.Top,
+            Clip = feedbackClip,
+        };
+        var feedbackInner = new Border { Padding = new Thickness(0, 8, 0, 0), Child = feedback };
+        feedbackHost.Children.Add(feedbackInner);
+        feedbackHost.SizeChanged += (_, args) =>
+            feedbackClip.Rect = new Windows.Foundation.Rect(0, 0, args.NewSize.Width, args.NewSize.Height);
+        var footer = new StackPanel { Spacing = 0 };
+        footer.Children.Add(actions);
+        footer.Children.Add(feedbackHost);
+        panel.Children.Add(footer);
+
+        var flyout = new Flyout { Content = panel, Placement = FlyoutPlacementMode.Bottom };
+        Storyboard? feedbackAnimation = null;
+        void ShowFeedback(string text)
+        {
+            feedback.Text = text;
+            var width = feedbackHost.ActualWidth > 0 ? feedbackHost.ActualWidth
+                : panel.ActualWidth > 0 ? panel.ActualWidth : panel.MaxWidth;
+            feedbackInner.Measure(new Windows.Foundation.Size(width, double.PositiveInfinity));
+            var targetHeight = Math.Ceiling(feedbackInner.DesiredSize.Height);
+            var fromHeight = feedbackHost.Height;
+            var fromOpacity = feedbackHost.Opacity;
+            feedbackAnimation?.Stop();
+            var grow = new DoubleAnimation
+            {
+                From = fromHeight,
+                To = targetHeight,
+                Duration = TimeSpan.FromMilliseconds(190),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
+                EnableDependentAnimation = true,
+            };
+            Storyboard.SetTarget(grow, feedbackHost);
+            Storyboard.SetTargetProperty(grow, "Height");
+            var fade = new DoubleAnimation
+            {
+                From = fromOpacity,
+                To = 1,
+                Duration = TimeSpan.FromMilliseconds(160),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
+            };
+            Storyboard.SetTarget(fade, feedbackHost);
+            Storyboard.SetTargetProperty(fade, "Opacity");
+            var storyboard = new Storyboard();
+            storyboard.Children.Add(grow);
+            storyboard.Children.Add(fade);
+            storyboard.Completed += (_, _) =>
+            {
+                if (ReferenceEquals(feedbackAnimation, storyboard)) feedbackAnimation = null;
+            };
+            feedbackAnimation = storyboard;
+            storyboard.Begin();
+        }
         copy.Click += (_, _) =>
         {
             try
@@ -46,17 +112,20 @@ public sealed partial class MainWindow
                     (PreviewPanel.CompositionScaleX, PreviewPanel.CompositionScaleY), _renderer?.BackBufferSize));
                 Clipboard.SetContent(package);
                 Clipboard.Flush();
-                feedback.Text = T("shared.diagnosticsCopied");
+                ShowFeedback(T("shared.diagnosticsCopied"));
             }
             catch (Exception ex)
             {
                 AppLog.Write($"Copy display diagnostics failed: {ex}");
-                feedback.Text = T("shared.diagnosticsCopyFailed");
+                ShowFeedback(T("shared.diagnosticsCopyFailed"));
             }
         };
-        panel.Children.Add(copy);
-        panel.Children.Add(feedback);
-        new Flyout { Content = panel, Placement = FlyoutPlacementMode.Bottom }.ShowAt(AboutButton);
+        close.Click += (_, _) =>
+        {
+            feedbackAnimation?.Stop();
+            flyout.Hide();
+        };
+        flyout.ShowAt(AboutButton);
     }
 
     private static TextBlock AboutText(string text) => new() { Text = text, TextWrapping = TextWrapping.Wrap };
