@@ -1835,7 +1835,7 @@ public sealed partial class MainWindow : Window
         var matching = library.Entries
             .Where(entry => library.Supports(entry.Icon))
             .Where(entry => query.Length == 0
-                || $"{entry.Name} {entry.Type} {entry.Season}".Contains(query, StringComparison.OrdinalIgnoreCase))
+                || $"{entry.Id} {entry.Name} {entry.Type} {entry.Season}".Contains(query, StringComparison.OrdinalIgnoreCase))
             .ToList();
         _iconPages = (int)Math.Ceiling(matching.Count / (double)IconPageSize);
         _iconPage = Math.Clamp(_iconPage, 1, Math.Max(1, _iconPages));
@@ -1983,6 +1983,7 @@ public sealed partial class MainWindow : Window
 
         var payload = new
         {
+            id = card.Entry.Id,
             name = card.Entry.Name,
             icon = card.Entry.Icon,
             type = card.Entry.Type,
@@ -2050,7 +2051,7 @@ public sealed partial class MainWindow : Window
         {
             var picker = new FileSavePicker
             {
-                SuggestedFileName = SafeIconName(card.Entry.Name),
+                SuggestedFileName = SafeIconName($"{card.Entry.Id}_{card.Entry.Name}"),
                 SuggestedStartLocation = PickerLocationId.Downloads,
             };
             picker.FileTypeChoices.Add("PNG", new List<string> { ".png" });

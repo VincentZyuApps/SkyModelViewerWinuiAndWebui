@@ -965,7 +965,7 @@
                             <ItemsPanelTemplate>
                                 <ItemsWrapGrid Orientation="Horizontal"
                                                ItemWidth="116"
-                                               ItemHeight="220" />
+                                               ItemHeight="234" />
                             </ItemsPanelTemplate>
                         </GridView.ItemsPanel>
                         <GridView.ItemContainerStyle>
@@ -979,7 +979,7 @@
                         <GridView.ItemTemplate>
                             <DataTemplate>
                                 <Grid Width="108"
-                                      Height="212"
+                                      Height="226"
                                       Padding="6"
                                       RowSpacing="2"
                                       Background="{ThemeResource ViewerPanelBackground}"
@@ -989,6 +989,7 @@
                                       local:ViewerLocale.Tip="shared.loadIconModel">
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="72" />
+                                        <RowDefinition Height="Auto" />
                                         <RowDefinition Height="Auto" />
                                         <RowDefinition Height="Auto" />
                                         <RowDefinition Height="*" />
@@ -1012,12 +1013,19 @@
                                                HorizontalAlignment="Center"
                                                TextTrimming="CharacterEllipsis" />
                                     <TextBlock Grid.Row="2"
+                                               Text="{Binding IdText}"
+                                               FontFamily="Consolas"
+                                               FontSize="10"
+                                               Opacity="0.68"
+                                               HorizontalAlignment="Center"
+                                               TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Grid.Row="3"
                                                Text="{Binding Meta}"
                                                FontSize="10"
                                                Opacity="0.62"
                                                HorizontalAlignment="Center"
                                                TextTrimming="CharacterEllipsis" />
-                                    <StackPanel Grid.Row="3" Spacing="2" VerticalAlignment="Bottom">
+                                    <StackPanel Grid.Row="4" Spacing="2" VerticalAlignment="Bottom">
                                          <Button local:ViewerLocale.Key="shared.copyJson"
                                                 Height="22"
                                                 Padding="4,0"

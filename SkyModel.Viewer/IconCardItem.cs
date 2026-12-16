@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
@@ -21,6 +22,8 @@ public sealed class IconCardItem : INotifyPropertyChanged
     public SkyOutfitEntry Entry { get; }
 
     public SkyAtlasRegion? Region { get; }
+
+    public string IdText => $"ID {Entry.Id.ToString(CultureInfo.InvariantCulture)}";
 
     public string Meta => string.Join(
         " · ",

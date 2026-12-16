@@ -1,9 +1,12 @@
+import { fnv1a32 } from './hash'
+
 export type AtlasRegion = {
   atlas: string
   uv: [number, number, number, number]
 }
 
 export type OutfitEntry = {
+  id: number
   name: string
   icon: string
   type: string
@@ -52,6 +55,7 @@ export function parseOutfitRows(rows: unknown): OutfitEntry[] {
     if (!name || !icon || seen.has(name)) continue
     seen.add(name)
     entries.push({
+      id: fnv1a32(name),
       name,
       icon,
       type: typeof record.type === 'string' ? record.type : '',

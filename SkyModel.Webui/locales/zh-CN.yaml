@@ -103,7 +103,7 @@ shared:
   relativePath: 资源相对路径
   material: 材质
   localIcons: 本地图标
-  iconFilter: 筛选名称 / 类型 / 季节
+  iconFilter: 筛选名称 / 类型 / 季节 / 数字 ID
   close: 关闭
   loadIconModel: 点击加载对应模型
   copyJson: 📋 复制 JSON

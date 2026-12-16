@@ -1145,6 +1145,13 @@ canvas {
   line-height: 16px;
 }
 
+.icon-card .icon-id {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
 .icon-art {
   width: 72px;
   height: 72px;

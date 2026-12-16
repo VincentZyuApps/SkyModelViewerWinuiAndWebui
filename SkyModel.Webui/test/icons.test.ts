@@ -8,7 +8,8 @@ import {
   parseLuaNumber,
   parseOutfitRows,
 } from '../src/icons/atlas'
-import { fnv1a32, neteaseIconUrl } from '../src/icons/library'
+import { fnv1a32 } from '../src/icons/hash'
+import { neteaseIconUrl } from '../src/icons/library'
 
 describe('icon atlas parsing', () => {
   it('parses ImageRegion entries with fractional UVs', () => {
@@ -38,8 +39,16 @@ describe('icon atlas parsing', () => {
       { name: 'A', icon: 'UiA2', type: 'wing' },
     ]
     expect(parseOutfitRows(rows)).toEqual([
-      { name: 'A', icon: 'UiA', type: 'wing', season: 'S1', mesh: 'Wing_A' },
+      { id: fnv1a32('A'), name: 'A', icon: 'UiA', type: 'wing', season: 'S1', mesh: 'Wing_A' },
     ])
+  })
+
+  it('derives the numeric outfit ID from the internal name', () => {
+    const [entry] = parseOutfitRows([
+      { name: 'CharSkyKid_Body_Ghost', icon: 'UiOutfitBodyClassicDress', type: 'body', mesh: 'Body_Ghost' },
+    ])
+    expect(entry.id).toBe(fnv1a32('CharSkyKid_Body_Ghost'))
+    expect(entry.id).not.toBe(fnv1a32(entry.icon))
   })
 })
 

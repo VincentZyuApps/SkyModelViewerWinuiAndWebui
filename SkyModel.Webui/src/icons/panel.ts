@@ -85,13 +85,17 @@ export function initIconPanel(getSource: SourceGetter, getLibrary: () => Promise
     title.title = entry.name
     const meta = document.createElement('span')
     meta.textContent = [entry.type, entry.season].filter(Boolean).join(' · ')
+    const id = document.createElement('span')
+    id.className = 'icon-id'
+    id.textContent = `ID ${entry.id}`
+    id.title = `ID ${entry.id}`
     const actions = document.createElement('div')
     actions.className = 'icon-actions'
     const jsonButton = actionButton('shared.copyJson')
     const copyButton = actionButton('shared.copyImage', true)
     const downloadButton = actionButton('shared.saveImage', true)
     actions.append(jsonButton, copyButton, downloadButton)
-    card.append(art, title, meta, actions)
+    card.append(art, title, meta, id, actions)
 
     card.addEventListener('click', (event) => {
       if ((event.target as HTMLElement | null)?.closest('button')) return
@@ -115,6 +119,7 @@ export function initIconPanel(getSource: SourceGetter, getLibrary: () => Promise
   async function copyJson(entry: OutfitEntry) {
     const region = library?.regions?.get(entry.icon)
     const payload = {
+      id: entry.id,
       name: entry.name,
       icon: entry.icon,
       type: entry.type,
@@ -175,7 +180,7 @@ export function initIconPanel(getSource: SourceGetter, getLibrary: () => Promise
       const url = URL.createObjectURL(blob)
       const link = document.createElement('a')
       link.href = url
-      link.download = `${safeName(entry.name)}.png`
+      link.download = `${entry.id}_${safeName(entry.name)}.png`
       link.click()
       setTimeout(() => URL.revokeObjectURL(url), 5000)
       flash(msg('shared.imageSaved', { name: entry.name }))
@@ -215,7 +220,7 @@ export function initIconPanel(getSource: SourceGetter, getLibrary: () => Promise
     const matching = currentLibrary.entries.filter((entry) => {
       if (!currentLibrary.supports(entry.icon)) return false
       if (!query) return true
-      return `${entry.name} ${entry.type} ${entry.season}`.toLowerCase().includes(query)
+      return `${entry.id} ${entry.name} ${entry.type} ${entry.season}`.toLowerCase().includes(query)
     })
     const bounds = pageWindow(matching.length, ICON_PAGE_SIZE, page)
     page = bounds.page

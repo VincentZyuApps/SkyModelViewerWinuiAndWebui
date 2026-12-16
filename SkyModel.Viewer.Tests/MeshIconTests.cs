@@ -38,6 +38,7 @@ public sealed class MeshIconTests
             },
         };
         var outfit = new SkyOutfitEntry(
+            SkyHash.Fnv1a32("CharSkyKid_Body_Ghost"),
             "CharSkyKid_Body_Ghost",
             "UiOutfitBodyClassicDress",
             "body",

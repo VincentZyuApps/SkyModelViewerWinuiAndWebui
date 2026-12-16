@@ -11,6 +11,7 @@ import {
 import { loadDefinitions } from '../client/definitions'
 import { decodeKtxInWorker } from '../asset-tasks'
 import { parseLuacRegions } from './luac'
+import { fnv1a32 } from './hash'
 import { yieldToPaint, type ReportLoading } from '../loading'
 
 export type IconSource = {
@@ -28,15 +29,6 @@ export type IconLibrary = {
 }
 
 const NETEASE_ICON_BASE = 'https://guangyi.vincentzyu233.cn/cbg-icon/'
-
-export function fnv1a32(value: string): number {
-  let hash = 2166136261
-  for (const byte of new TextEncoder().encode(value)) {
-    hash ^= byte
-    hash = Math.imul(hash, 16777619) >>> 0
-  }
-  return hash >>> 0
-}
 
 export function neteaseIconUrl(icon: string): string {
   return `${NETEASE_ICON_BASE}${fnv1a32(icon)}.png`

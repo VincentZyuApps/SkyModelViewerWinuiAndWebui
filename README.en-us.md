@@ -217,3 +217,12 @@ See [.github/workflows/ci.md](.github/workflows/ci.md) for the full triggers, pi
 This project is a local viewer, not an asset exporter, editor, or redistribution tool. Neither the repository nor its Releases contain game binaries, models, textures, audio, levels, or other game assets. Both interfaces only read files already present on the user's machine.
 
 This project is independent and is not affiliated with, endorsed by, sponsored by, or approved by thatgamecompany. *Sky: Children of the Light*, related names, trademarks, software, and assets belong to their respective owners. Use this project only with files you are legally permitted to access. This notice is not legal advice.
+
+## ⚠️ Usage Risk Notice
+
+> [!WARNING]
+> This project is licensed under the MIT License and is provided "as is", without warranty of any kind, express or implied.
+>
+> **Use of this project for profit is not recommended.** You assume all risks and consequences of using this project; the author is not responsible and will not handle any issues arising from its use.
+>
+> As stated in the [MIT License](LICENSE), the author shall not be liable for any claim, damages, or other liability arising from the software or its use.

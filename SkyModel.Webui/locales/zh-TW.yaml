@@ -103,7 +103,7 @@ shared:
   relativePath: 資源相對路徑
   material: 材質
   localIcons: 本機圖示
-  iconFilter: 篩選名稱 / 類型 / 季節
+  iconFilter: 篩選名稱 / 類型 / 季節 / 數字 ID
   close: 關閉
   loadIconModel: 點擊載入對應的模型
   copyJson: 📋 複製 JSON

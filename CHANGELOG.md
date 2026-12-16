@@ -4,6 +4,11 @@
 
 This log records user-facing changes. Changes not yet in a release are listed under Unreleased. See GitHub Releases for downloads and full commit messages. Dates use UTC+08:00.
 
+## [0.5.2-beta.1] - 2026-12-16
+
+- **双端装扮数字 ID：** 读取 `OutfitDefs` 时按内部名称计算 FNV-1a 32 位数字 ID，并在图标卡片上展示；可按数字 ID 筛选。复制的图标 JSON 包含 `id`，下载的 PNG 文件名以数字 ID 开头。 / Both viewers derive the 32-bit FNV-1a outfit ID from the internal name while loading `OutfitDefs`, display it on icon cards, and allow filtering by numeric ID. Copied icon JSON includes `id`, and downloaded PNG filenames start with the numeric ID.
+- **许可证与提示：** 新增根目录 MIT `LICENSE`（字体仍单独遵循 `OFL.txt`），中英文 README 末尾加入不建议用于盈利及风险自担的警告提示。 / Added the root MIT `LICENSE` while keeping `OFL.txt` for the bundled font, plus a usage risk warning at the end of both READMEs.
+
 ## [0.5.1] - 2026-12-04
 
 - **双端贴图通知：** 初次加载和切换贴图模式都显示模型名与贴图格式、尺寸；白模回退时说明是没有关联材质、找不到文件、读取失败还是解码失败。此版没有更改材质匹配规则，已知的房屋模型仍可能回退为白模。 / Both viewers report texture format and dimensions on success, or the specific fallback reason. Material matching is unchanged; some house meshes may still fall back to white.

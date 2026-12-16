@@ -120,6 +120,7 @@ public sealed class SkyIconLibrary
             }
 
             entries.Add(new SkyOutfitEntry(
+                SkyHash.Fnv1a32(name),
                 name,
                 icon,
                 GetString(row, "type"),

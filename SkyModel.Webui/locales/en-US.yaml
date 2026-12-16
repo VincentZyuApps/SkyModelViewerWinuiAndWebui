@@ -103,7 +103,7 @@ shared:
   relativePath: Relative asset path
   material: Material
   localIcons: Local icons
-  iconFilter: Filter by name, type, or season
+  iconFilter: Filter by name, type, season, or numeric ID
   close: Close
   loadIconModel: Click to load the matching model
   copyJson: 📋 Copy JSON
