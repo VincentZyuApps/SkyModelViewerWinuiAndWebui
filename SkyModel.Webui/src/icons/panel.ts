@@ -95,7 +95,7 @@ export function initIconPanel(getSource: SourceGetter, getLibrary: () => Promise
     const copyButton = actionButton('shared.copyImage', true)
     const downloadButton = actionButton('shared.saveImage', true)
     actions.append(jsonButton, copyButton, downloadButton)
-    card.append(art, title, meta, id, actions)
+    card.append(art, title, id, meta, actions)
 
     card.addEventListener('click', (event) => {
       if ((event.target as HTMLElement | null)?.closest('button')) return
